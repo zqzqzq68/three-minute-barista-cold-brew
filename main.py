@@ -17,9 +17,15 @@ def output_path():
     return os.path.join(os.getcwd(), "entry.txt")
 
 
+def checked_recipe():
+    text = " ".join(RECIPE.split())
+    if not 1 <= len(text) <= LIMIT:
+        raise ValueError(len(text))
+    return text
+
+
 def main():
-    text = RECIPE.strip()
-    assert 1 <= len(text) <= LIMIT, len(text)
+    text = checked_recipe()
     path = output_path()
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
